@@ -17,7 +17,7 @@ Open the home page once with internet and wait until it says the app is ready of
   (about 15 MB is kept on the device).
 
 Changing a file later
-Upload the new file, then open sw.js and raise the number in 'networks-4'.
+Upload the new file, then open sw.js and raise the number in 'networks-5'.
 
 Sources
 Quran themes: QuranSubjectsIndex, CC BY 4.0, from the printed lexicon by Muhammad Fayiz Kamil.
@@ -39,3 +39,5 @@ Hadith: HadeethEnc.com, English v1.25.0 and French v1.17.0.
 Their terms ask you not to alter the texts, to name the source and version, to keep the texts up to date,
 and not to show inappropriate advertising beside them.
 The English and French theme titles on the Quran map were translated for this site and need review.
+
+Saved items, notes and reading settings are kept in the visitor's own browser (app.js). The site receives none of them.

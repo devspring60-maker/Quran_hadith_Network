@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-root="../">
 <head>
 <meta charset="utf-8">
 <title>شبكة أسانيد الحديث</title>
@@ -53,7 +53,7 @@ h3{font-size:15px;margin:16px 0 4px;color:var(--soft);font-weight:400}
 .fact dt{color:var(--soft)}.fact dd{margin:0}
 .note{font-size:14px;color:var(--soft)}
 .big{font-size:32px;color:var(--gold);line-height:1.2;font-weight:600}
-.matn{font-family:Amiri,serif;font-size:19px;line-height:1.8;margin:6px 0}
+.matn{font-family:Amiri,serif;font-size:calc(19px*var(--z,1));line-height:1.8;margin:6px 0}
 .act{min-height:44px;padding:0 16px;border-radius:8px;background:var(--gold);color:#1b1503;font-weight:600;margin-top:10px}
 .quiet{min-height:44px;padding:0 12px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .chain{counter-reset:n;border-inline-start:2px solid var(--line);margin:8px 6px}
@@ -70,7 +70,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 #load progress{width:240px;accent-color:var(--gold)}
 [hidden]{display:none!important}
 @media(max-width:860px){html,body{height:auto}body{display:flex;flex-direction:column}main{height:62vh;min-height:360px;flex:none;order:1}aside{order:2}aside{border:0;border-top:1px solid var(--line);overflow:visible}h1{font-size:21px}header p{display:none}header{justify-content:space-between;flex-wrap:nowrap}#key{font-size:13px}}
+@media(max-width:860px){header{gap:6px 10px;padding:10px 14px}#lang{flex:none}}html[data-theme=light] main{--bg:#071719;--panel:#0d2325;--line:#234245;--ink:#eef5f1;--soft:#a9c0bc;--gold:#f2c14e;color:var(--ink)}html[data-theme=light] .act{color:#fff}html[data-theme=light] .hits ul{background:#fffdf7}html[data-theme=light] :is(.row,.ay):hover{background:#0000000d}html[data-theme=light]{--c2:#0a6650;--c3:#1f56b0;--c4:#7a3aa6;--au:#a83c17}html[data-theme=light] main{--c2:#62d2ae;--c3:#7db4ff;--c4:#cf9df0;--au:#ff8f6b}
 </style>
+<link rel="stylesheet" href="../app.css"><script src="../app.js"></script>
 </head>
 <body>
 <header><h1 data-t="title">شبكة أسانيد الحديث</h1><p id="sub" data-t="sub">رواة الكتب الستة، مرتبين طبقة بعد طبقة حول النبي ﷺ</p><a href="../index.html" aria-label="الصفحة الرئيسية، Home" style="flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;color:var(--ink)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5V17h-5v-5H8v5H3z"/></svg></a><select id="lang" aria-label="Language, langue"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option></select></header>
@@ -107,7 +109,7 @@ const unpack=async b=>{let u=new Uint8Array(b);if(u[0]==31&&u[1]==139)u=self.Dec
 const $=i=>document.getElementById(i),AUTH=[5016,5576,2347,6775,6725,6778],
 RING=[[150,490],[516,586],[612,799],[825,909],[935,1005],[1031,1129],[1155,1234],[1260,1330],[1356,1426],[1452,1526],[1552,1622],[1648,1718]];
 const T={
-ar:{title:'شبكة أسانيد الحديث',sub:'رواة الكتب الستة، مرتبين طبقة بعد طبقة حول النبي ﷺ',find:'ابحث عن راوٍ',book:'الكتاب',show:'المعروض',colour:'اللون حسب',links:'الروابط',tab0:'الرواة',tab1:'إسناد حديث',tab2:'بين راويين',num:'رقم الحديث',trace:'اعرض الإسناد',from:'من',to:'إلى',path:'اعرض الطريق',about:'عن هذه الشبكة',loading:'تُحمَّل الأسانيد…',
+ar:{zs:['تكبير','تصغير','الشبكة كاملة'],hm:'الصفحة الرئيسية',save:'حفظ',saved:'محفوظة',shr:'مشاركة',nosave:'تعذر الحفظ',title:'شبكة أسانيد الحديث',sub:'رواة الكتب الستة، مرتبين طبقة بعد طبقة حول النبي ﷺ',find:'ابحث عن راوٍ',book:'الكتاب',show:'المعروض',colour:'اللون حسب',links:'الروابط',tab0:'الرواة',tab1:'إسناد حديث',tab2:'بين راويين',num:'رقم الحديث',trace:'اعرض الإسناد',from:'من',to:'إلى',path:'اعرض الطريق',about:'عن هذه الشبكة',loading:'تُحمَّل الأسانيد…',
 pathHelp:'القائمتان تضمان أكثر الرواة حديثا. ولاختيار غيرهم ابحث عن الراوي ثم اضغط «من» أو «إلى» في بطاقته.',
 all:'الكتب الستة',books:['صحيح البخاري','صحيح مسلم','سنن أبي داود','جامع الترمذي','سنن النسائي','سنن ابن ماجه'],
 shows:['كل الرواة','٣٠ حديثا فأكثر','١٠٠ حديث فأكثر'],cols:['الطبقة','الدرجة'],lks:['كل الروابط','المتكررة ٥ مرات فأكثر','بلا روابط'],
@@ -118,7 +120,7 @@ back:'رجوع إلى القوائم',kunya:'الكنية',nisba:'النسب',ta
 none:'لا يوجد حديث بهذا الرقم في هذه البيانات. جرّب رقما قريبا منه.',anon:'راوٍ لم يُسمَّ',prophet:'النبي ﷺ',chain:n=>`الإسناد ${n}`,nopath:'لا يوجد طريق بينهما في هذا الكتاب.',pathNote:'هذا أقصر اتصال بالرواية بين الراويين، مجموع من أسانيد متعددة، وليس إسنادا لحديث واحد.',
 noc:'هذا الإسناد لا يبدأ بصحابي مسمى.',nom:'لم يرد في نص هذا الحديث ذكر صريح للنبي ﷺ، فقد يكون من قول الصحابي أو من دونه.',nohit:'لا يوجد راوٍ بهذا الاسم.',times:'مرة',
 about2:(h,c,n)=>`بُنيت من ${h} حديثا و${c} إسنادا و${n} راويا. الأعداد تشمل الأحاديث المكررة. تحديد الرواة ودرجاتهم من بيانات مشروع «الكشاف»، ودرجات الرواة فيه منسوبة إلى تقريب التهذيب لابن حجر. الطبقات التي لم تذكر قُدِّرت من موضع الراوي. الرواة غير المسمين لا يظهرون نقاطا في الشبكة. هذه الخريطة للاستكشاف، وليست حكما على حديث ولا على راوٍ، فارجع إلى الكتب الأصلية وأهل العلم.`},
-en:{title:'Network of hadith chains',sub:'Narrators of the six books, in rings by generation around the Prophet ﷺ',find:'Find a narrator (in Arabic)',book:'Book',show:'Showing',colour:'Colour by',links:'Links',tab0:'Narrators',tab1:'Trace a hadith',tab2:'Between two',num:'Hadith number',trace:'Show the chain',from:'From',to:'To',path:'Show the route',about:'About this network',loading:'Loading the chains…',
+en:{zs:['Zoom in','Zoom out','Whole map'],hm:'Home page',save:'Save',saved:'Saved',shr:'Share',nosave:'Could not save',title:'Network of hadith chains',sub:'Narrators of the six books, in rings by generation around the Prophet ﷺ',find:'Find a narrator (in Arabic)',book:'Book',show:'Showing',colour:'Colour by',links:'Links',tab0:'Narrators',tab1:'Trace a hadith',tab2:'Between two',num:'Hadith number',trace:'Show the chain',from:'From',to:'To',path:'Show the route',about:'About this network',loading:'Loading the chains…',
 pathHelp:'The lists hold the most frequent narrators. For anyone else, search for the narrator and press "From" or "To" on their card.',
 all:'All six books',books:['Sahih al-Bukhari','Sahih Muslim','Sunan Abi Dawud','Jami al-Tirmidhi','Sunan al-Nasai','Sunan Ibn Majah'],
 shows:['All narrators','30 hadiths or more','100 hadiths or more'],cols:['Generation','Grade'],lks:['All links','Repeated 5+ times','No links'],
@@ -129,7 +131,7 @@ back:'Back to the lists',kunya:'Kunya',nisba:'Affiliation',tab:'Generation',deat
 none:'No hadith has this number in this data. Try a nearby number.',anon:'Unnamed narrator',prophet:'The Prophet ﷺ',chain:n=>`Chain ${n}`,nopath:'There is no route between them in this book.',pathNote:'This is the shortest link by transmission between the two, pieced together from several chains. It is not the chain of a single hadith.',
 noc:'This chain does not begin with a named Companion.',nom:'The text of this hadith does not name the Prophet ﷺ directly, so it may be the saying of a Companion or someone later.',nohit:'No narrator matches that name.',times:'times',
 about2:(h,c,n)=>`Built from ${h} hadiths, ${c} chains and ${n} narrators. Counts include repeated hadiths. Narrator identification and grades come from the KASHAF project, which takes its grades from Ibn Hajar's Taqrib al-Tahdhib. Generations the source leaves out are estimated from the narrator's position. Unnamed narrators are not drawn. This map is for exploring. It is not a ruling on any hadith or narrator, so check the original books and scholars.`},
-fr:{title:'Réseau des chaînes du hadith',sub:'Les transmetteurs des six recueils, génération par génération autour du Prophète ﷺ',find:'Chercher un transmetteur (en arabe)',book:'Recueil',show:'Affichage',colour:'Couleur selon',links:'Liens',tab0:'Transmetteurs',tab1:'Suivre un hadith',tab2:'Entre deux',num:'Numéro du hadith',trace:'Afficher la chaîne',from:'De',to:'À',path:'Afficher le chemin',about:'À propos de ce réseau',loading:'Chargement des chaînes…',
+fr:{zs:['Agrandir','Réduire','Carte entière'],hm:'Page d\'accueil',save:'Enregistrer',saved:'Enregistré',shr:'Partager',nosave:'Enregistrement impossible',title:'Réseau des chaînes du hadith',sub:'Les transmetteurs des six recueils, génération par génération autour du Prophète ﷺ',find:'Chercher un transmetteur (en arabe)',book:'Recueil',show:'Affichage',colour:'Couleur selon',links:'Liens',tab0:'Transmetteurs',tab1:'Suivre un hadith',tab2:'Entre deux',num:'Numéro du hadith',trace:'Afficher la chaîne',from:'De',to:'À',path:'Afficher le chemin',about:'À propos de ce réseau',loading:'Chargement des chaînes…',
 pathHelp:'Les listes contiennent les transmetteurs les plus fréquents. Pour un autre, cherchez-le puis appuyez sur « De » ou « À » dans sa fiche.',
 all:'Les six recueils',books:['Sahîh al-Bukhârî','Sahîh Muslim','Sunan Abî Dâwûd','Jâmi\' at-Tirmidhî','Sunan an-Nasâ\'î','Sunan Ibn Mâjah'],
 shows:['Tous les transmetteurs','30 hadiths ou plus','100 hadiths ou plus'],cols:['Génération','Degré'],lks:['Tous les liens','Répétés 5 fois ou plus','Aucun lien'],
@@ -249,7 +251,8 @@ function trace(h){tab(1);sel=-1;$('hb').value=h[0];$('hn').value=h[1];const set=
  return h[4].map((c,j)=>`<h3>${h[4].length>1?t.chain(num(j+1)):''}</h3>${chainHtml(c,P(c))}${!h[2]?`<p class="note">${t.nom}</p>`:!P(c)?`<p class="note">${t.noc}</p>`:''}`).join('')}
 function find(){if(!ready)return;const v=digits($('hn').value).replace(/^0+/,''),b=+$('hb').value,m=H.filter(h=>h[0]==b&&h[1]==v);
  if(!m.length){$('hout').innerHTML=`<p>${t.none}</p>`;return}showH(m)}
-function showH(m){$('hout').innerHTML=m.slice(0,12).map((h,j)=>`<div><p class="matn" lang="ar">${esc(h[3]||'')}${h[3]?' …':''}</p>${m.length>1&&j?`<button class="quiet" data-h="${H.indexOf(h)}">${t.trace}</button>`:`<div id="c0"></div>`}</div>`).join('');$('c0').innerHTML=(m[0][1]?`<a class="quiet" style="display:inline-flex;align-items:center;padding-inline:0" href="../search/index.html#q=${encodeURIComponent(['البخاري','مسلم','أبو داود','الترمذي','النسائي','ابن ماجه'][m[0][0]]+' '+m[0][1])}">${L=='ar'?'النص كاملا':L=='fr'?'Texte complet':'Full text'}</a>`:'')+trace(m[0]);fit(focus.set);draw()}
+$('hout').addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const[x,n]=b.dataset.share.split('-');App.share(`${t.title}\n${t.books[x]} ${n}`,App.link('hadith/index.html','#h-'+x+'-'+n))});
+function showH(m){$('hout').innerHTML=m.slice(0,12).map((h,j)=>`<div><p class="matn" lang="ar">${esc(h[3]||'')}${h[3]?' …':''}</p>${m.length>1&&j?`<button class="quiet" data-h="${H.indexOf(h)}">${t.trace}</button>`:`<div id="c0"></div>`}</div>`).join('');$('c0').innerHTML=(m[0][1]?`<a class="quiet" style="display:inline-flex;align-items:center;padding-inline:0" href="../search/index.html#q=${encodeURIComponent(['البخاري','مسلم','أبو داود','الترمذي','النسائي','ابن ماجه'][m[0][0]]+' '+m[0][1])}">${L=='ar'?'النص كاملا':L=='fr'?'Texte complet':'Full text'}</a><button class="quiet" data-share="${m[0][0]}-${m[0][1]}">${t.shr}</button>`:'')+trace(m[0]);fit(focus.set);draw()}
 $('hgo').onclick=find;$('hn').onkeydown=e=>{if(e.key=='Enter')find()};
 function route(){if(!ready)return;const a=+$('pa').value,b=+$('pb').value;sel=-1;const pv=new Map([[a,-1]]);let q=[a];
  while(q.length&&!pv.has(b)){const nx=new Map;for(const u of q)for(const A of[out[u],inn[u]])for(const[v,w]of A){if(pv.has(v)||N[v][4]==13&&v!=b)continue;const o=nx.get(v);if(!o||w>o[1])nx.set(v,[u,w])}for(const[v,[u]]of nx)pv.set(v,u);q=[...nx.keys()]}
@@ -266,7 +269,7 @@ const order0=()=>[...N.keys()].filter(i=>cnt[i]>0);
 $('q').addEventListener('keydown',e=>{if(e.key=='Escape')$('hits').hidden=true;if(e.key=='Enter'){const b=$('hits').querySelector('[data-i]');if(b&&!$('hits').hidden)b.click()}});
 const opts=(id,a,base=0)=>{const s=$(id),v=s.value;s.innerHTML=a.map((x,i)=>`<option value="${i+base}">${x}</option>`).join('');if(v!=='')s.value=v};
 function key(){const g=$('colour').value=='1';$('key').innerHTML=(g?t.gr:t.gk).map((x,i)=>`<span><span class="dot" style="background:${(g?CR:CG)[i]}"></span>${x}</span>`).join('')}
-function text(){t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').value=L;
+function text(){t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').value=L;document.title=t.title;t.zs.forEach((x,i)=>$(['zi','zo','zf'][i]).setAttribute('aria-label',x));document.querySelector('header a').setAttribute('aria-label',t.hm);$('cv').setAttribute('aria-label',t.title);
  opts('book',[t.all,...t.books],-1);opts('hb',t.books);opts('show',t.shows);opts('colour',t.cols);opts('links',t.lks);key();
  if(ready){$('aboutText').textContent=t.about2(num(H.length),num(H.reduce((s,h)=>s+h[4].length,0)),num(N.length-6));$('hout').innerHTML=$('pout').innerHTML='';if(tabN&&sel<0)focus=null;side();draw()}}
 $('lang').onchange=()=>{L=$('lang').value;try{localStorage.setItem('net-lang',L)}catch{}text()};
@@ -279,7 +282,7 @@ const tot=7625000;let got=0;
 const get=async f=>{await new Promise(r=>setTimeout(r,30));const t=atob($('d-'+f.replace('.json','')).textContent),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return unpack(u.buffer)};
 Promise.all([get('narrators.json'),get('chains.json')]).then(([n,h])=>{N=n;H=h;keys=N.map(x=>norm(x[0]+' '+x[1]+' '+x[2]+' '+x[3]));ready=true;W=cv.clientWidth;Hh=cv.clientHeight;build();
  const pop=order.filter(i=>N[i][4]<13).slice(0,150);for(const s of['pa','pb'])for(const i of pop)$(s).add(new Option(N[i][0],i));$('pb').value=pop.find(i=>N[i][0].includes('مالك بن أنس'));
- $('load').hidden=true;text();const jump=()=>{const q=location.hash.match(/^#h-([0-5])-(\d+)$/);if(!q)return;const m=H.filter(x=>x[0]==q[1]&&x[1]==q[2]);if(m.length)showH(m)};addEventListener('hashchange',jump);setTimeout(jump,80);k=Math.min(W,Hh)/1500;ox=W/2;oy=Hh/2;draw();document.fonts&&document.fonts.ready.then(draw)}).catch(e=>{$('pr').hidden=true;$('lt').textContent=(L=='ar'?'تعذر تحميل البيانات. أعد تحميل الصفحة.':'The data could not be loaded. Reload the page.')});
+ $('load').hidden=true;text();const jump=()=>{const q=location.hash.match(/^#h-([0-5])-(\d+)$/);if(!q)return;const m=H.filter(x=>x[0]==q[1]&&x[1]==q[2]);if(m.length)showH(m)};addEventListener('hashchange',jump);setTimeout(jump,80);k=Math.min(W,Hh)/1500;ox=W/2;oy=Hh/2;draw();document.fonts&&document.fonts.ready.then(draw)}).catch(e=>{$('pr').hidden=true;$('lt').textContent=(L=='ar'?'تعذر تحميل البيانات. أعد تحميل الصفحة.':L=='fr'?'Les données n\'ont pas pu être chargées. Rechargez la page.':'The data could not be loaded. Reload the page.')});
 }
 </script>
 </body>

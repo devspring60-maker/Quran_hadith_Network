@@ -1,0 +1,31 @@
+// Shared by all pages: reading settings, saved items and sharing. Nothing here leaves the device.
+window.App=(()=>{
+const R=document.documentElement,g=k=>{try{return localStorage.getItem(k)}catch{return null}},s=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+// a shared link carries its language, used only when this person has not chosen one
+const from=new URLSearchParams(location.search).get('l');if(!g('net-lang')&&/^(ar|en|fr)$/.test(from||''))s('net-lang',from);
+const Z=[1,1.15,1.35,1.6];let size=Z[g('net-size')]?+g('net-size'):0,light=g('net-theme')=='light';
+const apply=()=>{R.style.setProperty('--z',Z[size]);R.dataset.theme=light?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m){m.dataset.d=m.dataset.d||m.content;m.content=light?'#efe9dc':m.dataset.d}};apply();
+const T={ar:{set:'إعدادات القراءة',size:'حجم النص',sizes:['عادي','كبير','أكبر','الأكبر'],bg:'الخلفية',dark:'داكنة',light:'فاتحة',done:'تم',share:'مشاركة',wa:'واتساب',mail:'البريد الإلكتروني',copy:'نسخ الرسالة',copied:'نُسخت',close:'إغلاق',map:'تبقى رسوم الخرائط داكنة في الحالتين.',long:'النص طويل، لذلك تحمل الرسالة أوله مع رابط النص كاملا. زر النسخ ينسخ النص كله.',app:'شبكات القرآن والحديث: ابحث في القرآن والحديث والتفسير'},
+en:{set:'Reading settings',size:'Text size',sizes:['Normal','Large','Larger','Largest'],bg:'Background',dark:'Dark',light:'Light',done:'Done',share:'Share',wa:'WhatsApp',mail:'Email',copy:'Copy the message',copied:'Copied',close:'Close',map:'The map drawings stay dark either way.',long:'This text is long, so WhatsApp and email carry its beginning and a link to all of it. Copy takes the whole text.',app:'Quran and hadith networks: search the Quran, hadith and tafsir'},
+fr:{set:'Réglages de lecture',size:'Taille du texte',sizes:['Normale','Grande','Plus grande','Maximale'],bg:'Fond',dark:'Sombre',light:'Clair',done:'Terminé',share:'Partager',wa:'WhatsApp',mail:'E-mail',copy:'Copier le message',copied:'Copié',close:'Fermer',map:'Le dessin des cartes reste sombre dans les deux cas.',long:'Ce texte est long : WhatsApp et l\'e-mail en portent le début avec un lien vers le texte complet. Copier prend tout le texte.',app:'Réseaux du Coran et du hadith : chercher dans le Coran, le hadith et le tafsir'}};
+const t=()=>T[R.lang]||T.ar,esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+let box;const shut=()=>{if(box.close)box.close();else box.removeAttribute('open')};
+const open=h=>{if(!box){box=document.createElement('dialog');box.className='app-box';document.body.append(box);box.addEventListener('click',e=>{if(e.target==box||e.target.closest('[data-shut]'))shut()})}box.innerHTML=h;box.onchange=null;if(box.showModal)box.showModal();else box.setAttribute('open','')};
+function settings(){const x=t(),r=(n,i,l,on)=>`<label><input type="radio" name="${n}" value="${i}"${on?' checked':''}><span>${l}</span></label>`;
+ open(`<h2>${x.set}</h2><fieldset><legend>${x.size}</legend><div class="app-r">${x.sizes.map((l,i)=>r('z',i,l,i==size)).join('')}</div></fieldset><p class="app-s" lang="ar" dir="rtl">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</p><fieldset><legend>${x.bg}</legend><div class="app-r">${r('b',0,x.dark,!light)+r('b',1,x.light,light)}</div></fieldset>${document.getElementById('cv')?`<p class="app-n">${x.map}</p>`:''}<button class="app-go" data-shut>${x.done}</button>`);
+ box.onchange=e=>{if(e.target.name=='z'){size=+e.target.value;s('net-size',size)}else{light=e.target.value=='1';s('net-theme',light?'light':'dark')}apply()}}
+const clip=(x,ok)=>(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(ok,()=>{const z=document.createElement('textarea');z.value=x;(box&&box.open?box:document.body).append(z);z.select();if(document.execCommand('copy'))ok();z.remove()});
+const link=(page,hash='')=>{const u=new URL(R.dataset.root||'./',location.href);return new URL(page+'?l='+(R.lang||'ar')+hash,u).href};
+async function share(text,url){const all=text+'\n\n'+url;if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:all});return}catch(e){if(e.name=='AbortError')return}}
+ const x=t(),long=text.length>900,m=encodeURIComponent((long?text.slice(0,text.lastIndexOf(' ',850))+' …':text)+'\n\n'+url);
+ open(`<h2>${x.share}</h2><p class="app-p" dir="auto">${esc(all)}</p>${long?`<p class="app-n">${x.long}</p>`:''}<div class="app-c"><a class="app-go" href="https://wa.me/?text=${m}" target="_blank" rel="noopener">${x.wa}</a><a class="app-b" href="mailto:?body=${m}">${x.mail}</a><button class="app-b" id="app-copy">${x.copy}</button><button class="app-b" data-shut>${x.close}</button></div>`);
+ document.getElementById('app-copy').onclick=e=>clip(all,()=>e.target.textContent=x.copied)}
+// saved items: [{k: key, n: note, l: language of a translated hadith}]
+const KEY=/^(v:\d{1,3}:\d{1,3}|h:[0-5]:\d{1,5}:\d{1,4}|e:\d{1,7})$/,clean=a=>{const o=[],q=new Set;for(const f of Array.isArray(a)?a:[])if(f&&KEY.test(f.k)&&!q.has(f.k)){q.add(f.k);o.push({k:f.k,n:String(f.n||'').slice(0,4000),...(f.l=='en'||f.l=='fr'?{l:f.l}:{})})}return o};
+const list=()=>{try{return clean(JSON.parse(g('net-favs')||'[]'))}catch{return[]}},put=a=>s('net-favs',JSON.stringify(a)),gone={};
+const has=k=>list().some(f=>f.k==k);
+function toggle(k,l){const a=list(),i=a.findIndex(f=>f.k==k);if(i>=0){gone[k]=a[i];a.splice(i,1);return put(a)?false:null}a.unshift(gone[k]||{k,n:'',...(l?{l}:{})});const ok=put(a);if(ok&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});return ok?true:null}
+const note=(k,n)=>{const a=list(),f=a.find(f=>f.k==k);if(!f)return false;f.n=n.slice(0,4000);return put(a)};
+const merge=b=>{const a=list(),m=new Map(a.map(f=>[f.k,f]));let n=0;for(const f of clean(b)){const o=m.get(f.k);if(!o){a.push(f);n++}else if(!o.n&&f.n)o.n=f.n}return put(a)?n:null};
+addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('lang');if(!l)return;const b=document.createElement('button');b.type='button';b.id='app-set';b.textContent='Aa';b.onclick=settings;const name=()=>b.setAttribute('aria-label',t().set);name();l.before(b);l.addEventListener('change',name)});
+return{share,link,clip,list,has,toggle,note,merge,t}})();
