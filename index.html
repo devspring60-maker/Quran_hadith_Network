@@ -17,7 +17,7 @@
 body{margin:0;background:#12100c;color:#f6f1e4;font:17px/1.7 RP,Tahoma,sans-serif;color-scheme:dark;min-height:100vh;display:flex;flex-direction:column}
 header,footer{padding:18px max(20px,4vw);display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 h1{font-size:clamp(25px,3.4vw,38px);line-height:1.3;margin:0;font-weight:600}
-button{font:inherit;color:inherit;background:none;border:1px solid #5b5342;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+button,#lang{font:inherit;color:inherit;background:none;border:1px solid #5b5342;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
 :focus-visible{outline:3px solid #e6c067;outline-offset:3px}
 main{flex:1;display:grid;grid-template-columns:1fr 1fr}
 a.map{color:inherit;text-decoration:none;display:flex;flex-direction:column}
@@ -30,24 +30,32 @@ p{margin:0;max-width:60ch}.map p{color:#d3cbb8;flex:1}
 .map:hover .go{text-decoration:underline;text-underline-offset:4px}
 footer{font-size:14px;color:#bdb49f;align-items:start;flex-direction:column}footer a{color:#e6c067}footer p{max-width:110ch}
 #inst{background:#f6f1e4;color:#12100c;font-weight:600}
+#sf{padding:4px max(20px,4vw) 22px}#sf label{display:block;font-size:17px;margin-bottom:8px}#sf div{display:flex;gap:8px;max-width:860px}
+#sq{font:inherit;font-size:20px;color:inherit;flex:1;min-width:0;min-height:56px;padding:0 18px;background:#1d1a14;border:2px solid #e6c067;border-radius:10px}#sf button{min-height:56px;padding:0 26px;background:#e6c067;color:#1d1503;font-weight:600;border:0}#off{font-size:14px;color:#bdb49f;margin-top:8px;min-height:24px}
 [hidden]{display:none!important}
 @media(max-width:640px){main{grid-template-columns:1fr}.map img{aspect-ratio:16/10}}
 </style>
 </head>
 <body>
-<header><h1 data-t="h">شبكات القرآن والحديث</h1><div style="display:flex;gap:10px"><button id="inst" hidden data-t="i">ثبّت التطبيق</button><button id="lang" lang="en">English</button></div></header>
+<header><h1 data-t="h">شبكات القرآن والحديث</h1><div style="display:flex;gap:10px"><button id="inst" hidden data-t="i">ثبّت التطبيق</button><select id="lang" aria-label="Language, langue"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option></select></div></header>
+<form id="sf" action="search/index.html" role="search"><label for="sq" data-t="sl">ابحث بكلمة في القرآن والحديث والتفسير</label><div><input id="sq" type="search" autocomplete="off" enterkeyhint="search" placeholder="الصبر والصلاة"><button data-t="sb">ابحث</button></div><p id="off" role="status"></p></form>
 <main>
 <a class="map q" href="quran/index.html"><img src="img/quran.jpg" width="1200" height="900" alt=""><div><h2 data-t="q">مواضيع القرآن الكريم</h2><p data-t="qp">٦٢٣٦ آية مرتبة في ١٤ بابا من المواضيع. تصفح موضوعا، أو ابحث عن آية، أو قارن بين موضوعين.</p><span class="go" data-t="g">افتح الخريطة</span></div></a>
 <a class="map h" href="hadith/index.html"><img src="img/hadith.jpg" width="1200" height="900" alt=""><div><h2 data-t="d">أسانيد الحديث</h2><p data-t="dp">رواة الكتب الستة طبقة بعد طبقة. تتبع إسناد حديث برقمه، أو اعرف شيوخ الراوي وتلاميذه.</p><span class="go" data-t="g">افتح الخريطة</span></div></a>
 </main>
 <footer><p data-t="n">الخريطتان للدراسة والاستكشاف، وليستا تفسيرا ولا حكما على حديث. ارجع إلى المصحف والكتب الأصلية وأهل العلم.</p>
-<p><span data-t="s">المصادر:</span> <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex">QuranSubjectsIndex</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) | <a href="https://github.com/sabdul111/QurSimMultilingual">QurSim</a> | <a href="https://github.com/OmarShafie/hadith">KASHAF</a></p></footer>
+<p><span data-t="s">المصادر:</span> <a href="https://github.com/mohamed-soubhi/QuranSubjectsIndex">QuranSubjectsIndex</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) | <a href="https://github.com/sabdul111/QurSimMultilingual">QurSim</a> | <a href="https://github.com/OmarShafie/hadith">KASHAF</a> | <a href="https://github.com/spa5k/tafsir_api">tafsir_api</a> | <a href="https://quranenc.com">QuranEnc.com</a> | <a href="https://hadeethenc.com">HadeethEnc.com</a></p></footer>
 <script>
-{const $=i=>document.getElementById(i),ar={},en={h:'Quran and hadith networks',i:'Install the app',q:'Themes of the Holy Quran',qp:'All 6,236 verses arranged in 14 chapters of themes. Browse a theme, look up a verse or compare two themes.',d:'Chains of hadith',dp:'Narrators of the six books, generation by generation. Trace a hadith by its number, or see a narrator\'s teachers and students.',g:'Open the map',n:'Both maps are for study and exploring. They are not a tafsir or a ruling on any hadith. Check the mushaf, the original books and scholars.',s:'Sources:'};
+{const $=i=>document.getElementById(i),ar={},fr={h:'Réseaux du Coran et du hadith',sl:'Chercher dans le Coran, le hadith et le tafsir (en français ou en arabe)',sb:'Chercher',i:'Installer l\'application',q:'Thèmes du saint Coran',qp:'Les 6236 versets classés en 14 chapitres thématiques. Parcourez un thème, cherchez un verset ou comparez deux thèmes.',d:'Chaînes du hadith',dp:'Les transmetteurs des six recueils, génération par génération. Suivez un hadith par son numéro, ou voyez les maîtres et les élèves d\'un transmetteur.',g:'Ouvrir la carte',n:'Ces deux cartes servent à l\'étude. Elles ne sont ni un tafsir ni un jugement sur un hadith. Consultez le mushaf, les ouvrages d\'origine et les savants.',s:'Sources :'},en={h:'Quran and hadith networks',sl:'Search the Quran, hadith and tafsir (in English or Arabic)',sb:'Search',i:'Install the app',q:'Themes of the Holy Quran',qp:'All 6,236 verses arranged in 14 chapters of themes. Browse a theme, look up a verse or compare two themes.',d:'Chains of hadith',dp:'Narrators of the six books, generation by generation. Trace a hadith by its number, or see a narrator\'s teachers and students.',g:'Open the map',n:'Both maps are for study and exploring. They are not a tafsir or a ruling on any hadith. Check the mushaf, the original books and scholars.',s:'Sources:'};
 const all=[...document.querySelectorAll('[data-t]')];all.forEach(e=>ar[e.dataset.t]=e.textContent);let L='ar';
-$('lang').onclick=()=>{L=L=='ar'?'en':'ar';const t=L=='ar'?ar:en;all.forEach(e=>e.textContent=t[e.dataset.t]);document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';$('lang').textContent=L=='ar'?'English':'العربية';$('lang').lang=L=='ar'?'en':'ar'};
+const text=()=>{const t={ar,en,fr}[L];all.forEach(e=>e.textContent=t[e.dataset.t]);document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';document.title=t.h;$('lang').value=L;$('sq').placeholder=L=='ar'?'الصبر والصلاة':L=='fr'?'patience et prière':'patience and prayer'};try{const l=localStorage.getItem('net-lang')||(navigator.language||'').slice(0,2);if(l=='en'||l=='fr')L=l}catch{}text();$('lang').onchange=()=>{L=$('lang').value;try{localStorage.setItem('net-lang',L)}catch{}text()};
 let p;addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;$('inst').hidden=false});$('inst').onclick=()=>{p&&p.prompt();$('inst').hidden=true};
-if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js')}
+if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
+$('sf').onsubmit=e=>{e.preventDefault();const q=$('sq').value.trim();location.href='search/index.html'+(q?'#q='+encodeURIComponent(q):'')};
+// keep a copy of the search texts on the device, one file at a time
+const TX=['surahs','verses','muyassar','hadith1','hadith2','hadith3','hadith4','hadith5','hadith6','jalalayn','saadi','q-en','he-en','q-fr','he-fr'];let n=0;
+const say=()=>{const a=L=='ar';if(L=='fr'){$('off').textContent=n==TX.length?'L\'application est prête à fonctionner sans internet.':`Enregistrement des textes pour l'usage hors ligne (${n} sur ${TX.length})`;return}$('off').textContent=n==TX.length?(a?'التطبيق جاهز للاستعمال بلا إنترنت.':'The app is ready to use without internet.'):(a?`تُحفظ النصوص للاستعمال بلا إنترنت (${n} من ${TX.length})`:`Saving the texts for offline use (${n} of ${TX.length})`)};
+if('serviceWorker'in navigator&&'caches'in window&&location.protocol!='file:')navigator.serviceWorker.ready.then(async()=>{const c=await caches.open('networks-texts-3');$('lang').addEventListener('change',say);say();for(const f of TX){const u=new URL('search/texts/'+f+'.bin',location.href).href;if(!await c.match(u))await c.add(u);n++;say()}}).catch(()=>{$('off').textContent=''})}
 </script>
 </body>
 </html>

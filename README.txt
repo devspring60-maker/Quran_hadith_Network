@@ -13,13 +13,29 @@ Install on a phone
 Android (Chrome): open the address, then press the install button on the page,
   or use the menu and choose "Add to Home screen" or "Install app".
 iPhone (Safari): press Share, then "Add to Home Screen".
-Open the home page once with internet and wait a minute. After that it works offline.
+Open the home page once with internet and wait until it says the app is ready offline
+  (about 15 MB is kept on the device).
 
 Changing a file later
-Upload the new file, then open sw.js and raise the number in 'networks-1'.
+Upload the new file, then open sw.js and raise the number in 'networks-4'.
 
 Sources
 Quran themes: QuranSubjectsIndex, CC BY 4.0, from the printed lexicon by Muhammad Fayiz Kamil.
-  Changes made: numbering removed from titles, and main headings translated into English.
+  Changes made: numbering removed from titles, and titles translated into English and French.
 Verse links: QurSim Multilingual. Hadith chains and grades: KASHAF by Omar Shafie.
 The reuse terms of the last two have not been confirmed. Check them before wide or paid publishing.
+
+Search texts
+Hadith texts: KASHAF. Tafsir al-Muyassar, al-Jalalayn and al-Sa'di: tafsir_api by spa5k, taken from the
+  Quranic Universal Library (QUL). That project states no separate terms for these three editions.
+  Al-Muyassar is a modern work, so confirm its terms with the publisher before paid use.
+
+Unpacking on older phones: fflate, MIT licence.
+
+Translations (texts unchanged; check the publishers' sites for newer versions)
+English Quran: Rowwad Translation Center, QuranEnc.com, v1.0.22.
+French Quran: Rachid Maach, QuranEnc.com, v1.0.6.
+Hadith: HadeethEnc.com, English v1.25.0 and French v1.17.0.
+Their terms ask you not to alter the texts, to name the source and version, to keep the texts up to date,
+and not to show inappropriate advertising beside them.
+The English and French theme titles on the Quran map were translated for this site and need review.
