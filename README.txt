@@ -14,14 +14,14 @@ Android (Chrome): open the address, then press the install button on the page,
   or use the menu and choose "Add to Home screen" or "Install app".
 iPhone (Safari): press Share, then "Add to Home Screen".
 Open the home page once with internet and wait until it says the app is ready offline
-  (about 17 MB is kept on the device).
+  (about 20 MB is kept on the device).
 
 Changing a file later
-Upload the new file, then open sw.js and raise the number in 'networks-6'.
+Upload the new file, then open sw.js and raise the number in 'networks-7'.
 
 Sources
 Quran themes: QuranSubjectsIndex, CC BY 4.0, from the printed lexicon by Muhammad Fayiz Kamil.
-  Changes made: numbering removed from titles, and titles translated into English and French.
+  Changes made: numbering removed from titles, and titles translated into English, French and Spanish.
 Verse links: QurSim Multilingual. Hadith chains and grades: KASHAF by Omar Shafie.
 The reuse terms of the last two have not been confirmed. Check them before wide or paid publishing.
 
@@ -35,13 +35,14 @@ Unpacking on older phones: fflate, MIT licence.
 Translations (texts unchanged; check the publishers' sites for newer versions)
 English Quran: Rowwad Translation Center, QuranEnc.com, v1.0.22.
 French Quran: Rachid Maach, QuranEnc.com, v1.0.6.
-Tafsir Al-Mukhtasar, Tafsir Center for Quranic Studies, taken from tafsir_api (QUL 266 and 259):
-  French: also published by QuranEnc.com, v1.0.0. English: QUL lists it under the QuranEnc terms, but QuranEnc.com
+Spanish Quran: Muhammad Isa Garcia, QuranEnc.com, v1.0.3.
+Tafsir Al-Mukhtasar, Tafsir Center for Quranic Studies, taken from tafsir_api (QUL 266, 259 and 268):
+  French and Spanish: also published by QuranEnc.com, v1.0.0. English: QUL lists it under the QuranEnc terms, but QuranEnc.com
   did not list an English edition on 2 January 2027, so confirm with the publisher before paid use.
   The English source has no text for 2:3, 4:98, 14:49, 37:165 and 42:49.
-Hadith: HadeethEnc.com, English v1.25.0 and French v1.17.0.
+Hadith: HadeethEnc.com, English v1.25.0, French v1.17.0 and Spanish v1.27.0.
 Their terms ask you not to alter the texts, to name the source and version, to keep the texts up to date,
 and not to show inappropriate advertising beside them.
-The English and French theme titles on the Quran map were translated for this site and need review.
+The English, French and Spanish theme titles on the Quran map were translated for this site and need review.
 
 Saved items, notes and reading settings are kept in the visitor's own browser (app.js). The site receives none of them.
