@@ -14,10 +14,10 @@ Android (Chrome): open the address, then press the install button on the page,
   or use the menu and choose "Add to Home screen" or "Install app".
 iPhone (Safari): press Share, then "Add to Home Screen".
 Open the home page once with internet and wait until it says the app is ready offline
-  (about 15 MB is kept on the device).
+  (about 17 MB is kept on the device).
 
 Changing a file later
-Upload the new file, then open sw.js and raise the number in 'networks-5'.
+Upload the new file, then open sw.js and raise the number in 'networks-6'.
 
 Sources
 Quran themes: QuranSubjectsIndex, CC BY 4.0, from the printed lexicon by Muhammad Fayiz Kamil.
@@ -35,6 +35,10 @@ Unpacking on older phones: fflate, MIT licence.
 Translations (texts unchanged; check the publishers' sites for newer versions)
 English Quran: Rowwad Translation Center, QuranEnc.com, v1.0.22.
 French Quran: Rachid Maach, QuranEnc.com, v1.0.6.
+Tafsir Al-Mukhtasar, Tafsir Center for Quranic Studies, taken from tafsir_api (QUL 266 and 259):
+  French: also published by QuranEnc.com, v1.0.0. English: QUL lists it under the QuranEnc terms, but QuranEnc.com
+  did not list an English edition on 2 January 2027, so confirm with the publisher before paid use.
+  The English source has no text for 2:3, 4:98, 14:49, 37:165 and 42:49.
 Hadith: HadeethEnc.com, English v1.25.0 and French v1.17.0.
 Their terms ask you not to alter the texts, to name the source and version, to keep the texts up to date,
 and not to show inappropriate advertising beside them.

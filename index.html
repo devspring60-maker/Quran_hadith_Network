@@ -57,7 +57,7 @@ let p;addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;$('inst'
 if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
 $('sf').onsubmit=e=>{e.preventDefault();const q=$('sq').value.trim();location.href='search/index.html'+(q?'#q='+encodeURIComponent(q):'')};
 // keep a copy of the search texts on the device, one file at a time
-const TX=['surahs','verses','muyassar','hadith1','hadith2','hadith3','hadith4','hadith5','hadith6','jalalayn','saadi','q-en','he-en','q-fr','he-fr'];let n=0;
+const TX=['surahs','verses','muyassar','hadith1','hadith2','hadith3','hadith4','hadith5','hadith6','jalalayn','saadi','q-en','he-en','q-fr','he-fr','m-en','m-fr'];let n=0;
 const say=()=>{const a=L=='ar';if(L=='fr'){$('off').textContent=n==TX.length?'L\'application est prête à fonctionner sans internet.':`Enregistrement des textes pour l'usage hors ligne (${n} sur ${TX.length})`;return}$('off').textContent=n==TX.length?(a?'التطبيق جاهز للاستعمال بلا إنترنت.':'The app is ready to use without internet.'):(a?`تُحفظ النصوص للاستعمال بلا إنترنت (${n} من ${TX.length})`:`Saving the texts for offline use (${n} of ${TX.length})`)};
 if('serviceWorker'in navigator&&'caches'in window&&location.protocol!='file:')navigator.serviceWorker.ready.then(async()=>{const c=await caches.open('networks-texts-3');$('lang').addEventListener('change',say);say();for(const f of TX){const u=new URL('search/texts/'+f+'.bin',location.href).href;if(!await c.match(u))await c.add(u);n++;say()}}).catch(()=>{$('off').textContent=''})}
 </script>
