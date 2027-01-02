@@ -17,7 +17,7 @@ Open the home page once with internet and wait until it says the app is ready of
   (about 20 MB is kept on the device).
 
 Changing a file later
-Upload the new file, then open sw.js and raise the number in 'networks-8'.
+Upload the new file, then open sw.js and raise the number in 'networks-9'.
 
 Sources
 Quran themes: QuranSubjectsIndex, CC BY 4.0, from the printed lexicon by Muhammad Fayiz Kamil.
@@ -49,3 +49,12 @@ Saved items, notes and reading settings are kept in the visitor's own browser (a
 
 Words and numbers (numbers/index.html) counts words in the same Quran text that the search uses (Hafs).
 That text comes from the npm package @faha1999/al-quran-database, editions quran-uthmani and quran-simple-clean.
+
+Reading (read/index.html): page, juz and prostration places from the npm package @faha1999/al-quran-database (MIT), page numbers of the
+Madinah mushaf in the reading of Hafs. The last place read is kept only in the visitor's browser.
+
+Reasons of revelation (nuzul/index.html): Asbab al-Nuzul by al-Wahidi (died 468 AH), Arabic, from Quranpedia.net data
+(https://quranpedia.net/dumps/LICENSE.md) through tafsir_api. The book gathers reports without grading all of them.
+The published English translation (Mokrane Guezzou, 2008) is under copyright and is only linked, never copied.
+The translated hadiths come from HadeethEnc.com and were matched to verses by hand. The al-Bukhari and Muslim links were found
+automatically where a hadith quotes a verse after words such as "it was revealed", so not every one gives a cause.
