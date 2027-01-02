@@ -1,8 +1,8 @@
 // Change the number in CACHE whenever you replace a page, so phones fetch the new copy.
 // Change the number in TEXTS (here and in index.html) only if you replace a file in search/texts.
-const CACHE = 'networks-9';
+const CACHE = 'networks-10';
 const TEXTS = 'networks-texts-3';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'app.js', 'app.css', 'quran/index.html', 'hadith/index.html', 'search/index.html', 'numbers/index.html', 'read/index.html', 'nuzul/index.html',
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'app.js', 'app.css', 'quran/index.html', 'hadith/index.html', 'search/index.html', 'numbers/index.html', 'read/index.html', 'nuzul/index.html', 'dua/index.html',
   'img/quran.jpg', 'img/hadith.jpg', 'img/icon-180.png', 'img/icon-192.png', 'img/icon-512.png',
   'fonts/readex-pro-arabic-400-normal.woff2', 'fonts/readex-pro-arabic-600-normal.woff2',
   'fonts/readex-pro-latin-400-normal.woff2', 'fonts/readex-pro-latin-600-normal.woff2',

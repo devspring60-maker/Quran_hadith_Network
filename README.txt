@@ -17,7 +17,7 @@ Open the home page once with internet and wait until it says the app is ready of
   (about 20 MB is kept on the device).
 
 Changing a file later
-Upload the new file, then open sw.js and raise the number in 'networks-9'.
+Upload the new file, then open sw.js and raise the number in 'networks-10'.
 
 Sources
 Quran themes: QuranSubjectsIndex, CC BY 4.0, from the printed lexicon by Muhammad Fayiz Kamil.
@@ -58,3 +58,8 @@ Reasons of revelation (nuzul/index.html): Asbab al-Nuzul by al-Wahidi (died 468 
 The published English translation (Mokrane Guezzou, 2008) is under copyright and is only linked, never copied.
 The translated hadiths come from HadeethEnc.com and were matched to verses by hand. The al-Bukhari and Muslim links were found
 automatically where a hadith quotes a verse after words such as "it was revealed", so not every one gives a cause.
+
+Du'a (dua/index.html): 178 du'as chosen by hand: 82 from the Quran and 96 from the Sunnah. Hadiths and grades come from HadeethEnc.com.
+Thirteen short du'as come from the Arabic texts of al-Bukhari, Muslim and at-Tirmidhi (with at-Tirmidhi's own grade). Their English,
+French and Spanish meanings were written for this app and should be checked by a scholar.
+One vowel was corrected in HadeethEnc hadith 6335: "debt" had been vowelled as "religion".
